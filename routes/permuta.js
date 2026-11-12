@@ -64,6 +64,10 @@ router.post('/', upload.array('immagini', 10), permutaValidationRules, async (re
       }
     }
 
+    const now = new Date();
+    const privacyAccepted = data.privacy === 'true' || data.privacy === true || data.privacy === 'on';
+    const marketingAccepted = data.marketing === 'true' || data.marketing === true || data.marketing === 'on';
+
     const nuovaPermuta = new Permuta({
       ...data,
       immagini: immaginiCloudinary,
@@ -73,6 +77,12 @@ router.post('/', upload.array('immagini', 10), permutaValidationRules, async (re
       tagliandata: data.tagliandata === 'true',
       revisione: data.revisione === 'true',
       fumatori: data.fumatori === 'true',
+      privacy: privacyAccepted,
+      marketing: marketingAccepted,
+      consensoPrivacyAt: privacyAccepted ? now : undefined,
+      consensoMarketingAt: marketingAccepted ? now : undefined,
+      consensoVersioneInformativa: process.env.PRIVACY_POLICY_VERSION || '2026-11-12',
+      consensoFonte: 'form_permuta_web',
     });
 
     await nuovaPermuta.save();

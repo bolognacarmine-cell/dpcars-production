@@ -39,10 +39,14 @@ const permutaSchema = new mongoose.Schema({
     public_id: String
   }],
   
-  // Privacy
+  // Privacy e consenso
   privacy: { type: Boolean, required: true },
   marketing: { type: Boolean, default: false },
-  
+  consensoPrivacyAt: { type: Date },
+  consensoMarketingAt: { type: Date },
+  consensoVersioneInformativa: { type: String },
+  consensoFonte: { type: String, default: 'form_permuta_web' },
+
   stato: {
     type: String,
     enum: ['nuova', 'in_gestione', 'completata', 'rifiutata'],
