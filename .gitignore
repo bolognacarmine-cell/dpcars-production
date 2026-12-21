@@ -8,3 +8,6 @@ node_modules/
 *token*.txt
 *credential*
 github.txt
+
+# output test locali
+test-results/
