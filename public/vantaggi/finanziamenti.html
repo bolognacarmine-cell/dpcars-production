@@ -101,29 +101,68 @@
             color: rgba(255, 255, 255, 0.8);
         }
     </style>
+    <link rel="stylesheet" href="/dp-pages.css">
+    <style id="dp-vantaggi-effects">
+        body { padding-top: 0 !important; }
+        .dp-page-hero { padding-bottom: clamp(46px, 6vw, 74px) !important; }
+        main.container { padding-top: clamp(28px, 4vw, 48px) !important; padding-bottom: clamp(40px, 5vw, 64px) !important; }
+        .partners-section h2 { font-size: clamp(1.05rem, 2.3vw, 1.5rem) !important; line-height: 1.3; }
+        .partners-section .fs-4 { font-size: 1.08rem !important; }
+        .partners-section li { font-size: .95rem !important; }
+    </style>
     <!-- Gestione consenso cookie (Silktide) -->
     <link rel="stylesheet" href="/cookie-banner/silktide-consent-manager.css">
     <script src="/cookie-banner/silktide-consent-manager.js"></script>
     <script src="/cookie-banner/consent-init.js"></script>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-        <div class="container">
-            <a href="/" class="navbar-brand d-flex align-items-center">
-                <img src="/logo-og.jpg" alt="DP CARS Logo" class="brand-logo me-3" width="50" height="50">
-                <div class="brand-text d-flex flex-column">
-                    <span class="brand-name">DP CARS</span>
-                    <span class="brand-tagline">MARCIANISE</span>
-                </div>
-            </a>
-        </div>
-    </nav>
+    <script>
+        document.documentElement.classList.add('dp-page-js');
+        setTimeout(function () { document.documentElement.classList.add('dp-page-safe'); }, 2800);
+    </script>
+    <div class="dp-progress" id="dpProgress" aria-hidden="true"></div>
 
-    <section class="container py-5">
-        <h1 class="text-gradient-blue fw-900 mb-4">Finanziamenti</h1>
+    <header class="main-header">
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" aria-label="Navigazione principale">
+            <div class="container">
+                <a href="/" class="navbar-brand d-flex align-items-center">
+                    <img src="/logo-og.jpg" alt="DP CARS Logo" class="brand-logo me-3" width="50" height="50">
+                    <div class="brand-text d-flex flex-column">
+                        <span class="brand-name">DP CARS</span>
+                        <span class="brand-tagline">MARCIANISE</span>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Apri menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#inventory">Inventario</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/mondo-auto.html">Mondo Auto</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/permuta.html">Permuta</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#reviews">Recensioni</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/blog.html">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#contact">Contatti</a></li>
+                        <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a href="/#contact" class="btn btn-primary"><i class="fas fa-paper-plane me-1"></i> Richiedi</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="dp-page-hero" aria-labelledby="vantaggioHeroTitle">
+        <div class="container">
+            <span class="dp-hero-kicker">Vantaggi DP Cars</span>
+            <h1 id="vantaggioHeroTitle" data-dp-split>Finanziamenti <span class="dp-accent">Personalizzati</span></h1>
+            <p class="lead">Soluzioni di pagamento flessibili con partner selezionati.</p>
+        </div>
+    </section>
+
+    <main class="container py-5">
         <div id="vantaggio-contenuto" class="vantaggio-dettaglio">
             <!-- Sezione Partner Finanziari Aggiunta Manualmente -->
-            <div class="partners-section mb-4 p-4 border border-primary rounded bg-dark" style="border-width: 2px !important; border-color: #0d6efd !important;">
+            <div class="partners-section mb-4 p-4 rounded bg-dark" style="border-width: 2px !important;">
                 <div class="text-center mb-4">
                     <h2 class="fw-bold text-gradient-blue">💳 FINANZIAMENTI FACILI CON I MIGLIORI PARTNER 💳</h2>
                 </div>
@@ -152,13 +191,31 @@
 
             <p class="justified-text fs-5">Offriamo soluzioni di finanziamento flessibili e trasparenti, studiate per adattarsi alle tue esigenze. Grazie alla collaborazione con i principali istituti di credito, possiamo garantirti tassi competitivi e tempi di approvazione rapidissimi. Il nostro obiettivo è rendere l'acquisto del tuo prossimo veicolo un'esperienza serena e accessibile, offrendoti consulenza dedicata in ogni fase della pratica.</p>
         </div>
-        <a href="/" class="btn btn-primary mt-4">Torna alla home</a>
-    </section>
+        <div class="text-center mt-4">
+            <a href="/" class="btn btn-primary dp-btn-back"><i class="fas fa-arrow-left me-2"></i>Torna alla home</a>
+        </div>
+    </main>
+
+    <footer class="main-footer mt-5">
+        <div class="container text-center">
+            <div class="footer-bottom border-0 pt-0 mt-0">
+                <div class="mb-3">
+                    <a href="/note-legali.html" class="footer-legal-link mx-2">Note Legali</a>
+                    <span class="mx-2 opacity-25">•</span>
+                    <a href="/privacy.html" class="footer-legal-link mx-2">Privacy Policy</a>
+                    <span class="mx-2 opacity-25">•</span>
+                    <a href="/cookie-policy.html" class="footer-legal-link mx-2">Cookie Policy</a>
+                </div>
+                <p class="small text-white-50 mb-0">© 2026 <strong>DP CARS S.r.l.</strong> | Tutti i diritti riservati</p>
+            </div>
+        </div>
+    </footer>
 
     <script>
     document.addEventListener('DOMContentLoaded', function () {
         // Caricamento dinamico disabilitato per mantenere le modifiche manuali
     });
     </script>
+    <script src="/dp-pages.js"></script>
 </body>
 </html>
