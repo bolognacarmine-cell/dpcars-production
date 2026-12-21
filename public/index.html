@@ -3137,7 +3137,9 @@ document.addEventListener('DOMContentLoaded', function () {
             let html = '';
 
             data.forEach((item, index) => {
-                const icona = item.icona || 'shield-halved'; // fallback free FA6
+                // Alcune icone salvate a DB sono FA Pro: usa l'equivalente Free
+                const freeIcons = { 'shield-check': 'shield-halved' };
+                const icona = freeIcons[item.icona] || item.icona || 'shield-halved'; // fallback free FA6
                 const slug = item.slug || '';
                 const link = slug ? `/vantaggi/${slug}.html` : '#'; // aggiungi .html per servire i file statici
                 const delay = index * 100; // Inizia da 0 (0, 100, 200...) per la prima card
