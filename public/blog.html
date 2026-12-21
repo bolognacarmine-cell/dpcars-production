@@ -175,27 +175,128 @@
             color: white;
         }
     </style>
+    <link rel="stylesheet" href="/dp-pages.css">
+    <style id="dp-blog-effects">
+        body { padding-top: 0 !important; }
+        .dp-page-hero { padding-bottom: clamp(48px, 6vw, 76px) !important; }
+        main.container {
+            padding-top: clamp(28px, 4vw, 48px) !important;
+            padding-bottom: clamp(44px, 6vw, 72px) !important;
+        }
+        .blog-article {
+            position: relative; overflow: hidden;
+            background:
+                radial-gradient(120% 120% at 0% 0%, rgba(255, 255, 255, .04), transparent 55%),
+                linear-gradient(170deg, #111115, #09090c) !important;
+            border: 1px solid rgba(255, 255, 255, .08) !important;
+            border-radius: 26px; padding: clamp(1.4rem, 3.2vw, 2.6rem);
+            margin-bottom: 2rem;
+            box-shadow: 0 26px 60px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .05);
+        }
+        .blog-article h2 {
+            position: relative; color: #fff; font-weight: 800;
+            font-size: clamp(1.4rem, 2.8vw, 2.1rem); letter-spacing: -.02em; line-height: 1.2;
+            margin-bottom: 1.1rem; padding-bottom: 1rem; text-wrap: balance;
+        }
+        .blog-article h2::after {
+            content: ""; position: absolute; left: 0; bottom: 0; width: 60px; height: 4px; border-radius: 4px;
+            background: linear-gradient(90deg, var(--dp-red), color-mix(in srgb, var(--dp-red) 38%, #fff));
+            box-shadow: 0 0 18px color-mix(in srgb, var(--dp-red) 55%, transparent);
+        }
+        .meta {
+            display: flex; flex-wrap: wrap; align-items: center; gap: .6rem;
+            margin-bottom: 1.8rem; color: rgba(255, 255, 255, .62); font-size: .82rem;
+        }
+        .meta span {
+            display: inline-flex; align-items: center; gap: .45rem; padding: 6px 12px; border-radius: 999px;
+            background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08);
+        }
+        .meta i { color: var(--dp-red); }
+        .blog-article img {
+            display: block; width: 100%; height: clamp(220px, 40vw, 460px); max-height: none;
+            object-fit: cover; border-radius: 20px; margin-bottom: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, .45);
+        }
+        .contenuto-full {
+            line-height: 1.85; font-size: 1.02rem; color: rgba(255, 255, 255, .82);
+            white-space: pre-line; overflow-wrap: anywhere;
+        }
+        .contenuto-full strong { color: #fff; }
+        .contenuto-full a { color: var(--dp-red); text-decoration: none; }
+        .contenuto-full a:hover { text-decoration: underline; }
+        .btn-back {
+            border-radius: 999px !important; font-weight: 700; padding: .85rem 1.8rem !important; gap: .55rem;
+            background: linear-gradient(135deg, var(--dp-red), color-mix(in srgb, var(--dp-red) 72%, #000)) !important;
+            box-shadow: 0 12px 32px color-mix(in srgb, var(--dp-red) 32%, transparent);
+            transition: transform .35s var(--dp-ease), box-shadow .35s;
+        }
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 40px color-mix(in srgb, var(--dp-red) 46%, transparent);
+        }
+        #blog-container .alert {
+            border-radius: 18px !important; border: 1px solid rgba(239, 68, 68, .35) !important;
+            background: rgba(239, 68, 68, .1) !important; color: #fecaca !important; padding: 1.2rem 1.4rem;
+        }
+        #blog-container > p { color: rgba(255, 255, 255, .7); }
+        #blog-container .spinner-border { color: var(--dp-red) !important; }
+        @media (prefers-reduced-motion: reduce) {
+            .blog-article img, .btn-back { transition: none; }
+            .btn-back:hover { transform: none; }
+        }
+    </style>
     <!-- Gestione consenso cookie (Silktide) -->
     <link rel="stylesheet" href="/cookie-banner/silktide-consent-manager.css">
     <script src="/cookie-banner/silktide-consent-manager.js"></script>
     <script src="/cookie-banner/consent-init.js"></script>
 </head>
 <body>
+    <script>
+        document.documentElement.classList.add('dp-page-js');
+        setTimeout(function () { document.documentElement.classList.add('dp-page-safe'); }, 2800);
+    </script>
+    <div class="dp-progress" id="dpProgress" aria-hidden="true"></div>
+
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-        <div class="container">
-            <a href="/" class="navbar-brand d-flex align-items-center">
-                <img src="/logo-og.jpg" alt="DP CARS Logo" class="brand-logo me-3" width="50" height="50">
-                <div class="brand-text d-flex flex-column">
-                    <span class="brand-name">DP CARS</span>
-                    <span class="brand-tagline">MARCIANISE</span>
+    <header class="main-header">
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" aria-label="Navigazione principale">
+            <div class="container">
+                <a href="/" class="navbar-brand d-flex align-items-center">
+                    <img src="/logo-og.jpg" alt="DP CARS Logo" class="brand-logo me-3" width="50" height="50">
+                    <div class="brand-text d-flex flex-column">
+                        <span class="brand-name">DP CARS</span>
+                        <span class="brand-tagline">MARCIANISE</span>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Apri menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#inventory">Inventario</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/mondo-auto.html">Mondo Auto</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/permuta.html">Permuta</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#reviews">Recensioni</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="/blog.html" aria-current="page">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#contact">Contatti</a></li>
+                        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                            <a href="/#contact" class="btn btn-primary"><i class="fas fa-paper-plane me-1"></i> Richiedi</a>
+                        </li>
+                    </ul>
                 </div>
-            </a>
-            <a href="/" class="btn-back d-none d-lg-flex">
-                <i class="fas fa-arrow-left"></i> Torna al Sito
-            </a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="dp-page-hero" aria-labelledby="blogHeroTitle">
+        <div class="container">
+            <span class="dp-hero-kicker">DP Cars &middot; Magazine</span>
+            <h1 id="blogHeroTitle" data-dp-split>Blog <span class="dp-accent">DP Cars</span></h1>
+            <p class="lead">News, novità e guide dal mondo delle auto e moto usate a Marcianise.</p>
         </div>
-    </nav>
+    </section>
 
     <main class="container py-5">
         <div id="blog-container">
@@ -285,5 +386,6 @@
                 });
         });
     </script>
+    <script src="/dp-pages.js"></script>
 </body>
 </html>

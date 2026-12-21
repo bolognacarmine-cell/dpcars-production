@@ -280,16 +280,260 @@
     @media (max-width: 768px) { .step-container { padding: 30px 20px; } .vantaggi-permuta { margin-top: 0; } .preview-container { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 576px) { .step-label { display: none; } .step-dot { padding: 0; width: 44px; } }
   </style>
+  <link rel="stylesheet" href="/dp-pages.css">
+  <style id="dp-permuta-effects">
+    /* ---------- hero ---------- */
+    .permuta-hero {
+      position: relative; isolation: isolate; overflow: hidden; text-align: center;
+      display: block !important; background-attachment: scroll !important;
+      padding: clamp(110px, 14vw, 168px) 0 clamp(56px, 7vw, 92px) !important;
+      background:
+        radial-gradient(90% 120% at 50% 0%, color-mix(in srgb, var(--dp-red) 16%, transparent) 0%, transparent 55%),
+        #07070a !important;
+      border-bottom: 1px solid rgba(255, 255, 255, .07) !important;
+    }
+    .permuta-hero::before {
+      content: ""; position: absolute; inset: -4%; z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(4, 4, 6, .74) 0%, rgba(4, 4, 6, .86) 55%, rgba(4, 4, 6, .96) 100%),
+        url('/immagini/hero-poster-v2.jpg') center/cover no-repeat;
+      animation: dp-hero-zoom 24s ease-in-out infinite alternate;
+    }
+    .permuta-hero::after {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        repeating-linear-gradient(115deg, rgba(255, 255, 255, .02) 0 2px, transparent 2px 14px),
+        radial-gradient(60% 80% at 50% 100%, rgba(6, 6, 8, .85) 0%, transparent 70%);
+    }
+    @keyframes dp-hero-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+    .permuta-hero .container {
+      max-width: 980px; padding: 0 15px; border: 0; border-radius: 0; background: none;
+      box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+      position: relative; z-index: 1;
+    }
+    .permuta-hero h1 {
+      font-family: var(--dp-display); font-weight: 900; text-transform: uppercase;
+      font-size: clamp(2.1rem, 6vw, 4.2rem); line-height: .98; letter-spacing: -.03em;
+      margin-bottom: 1rem; text-shadow: 0 0 34px rgba(0, 0, 0, .65), 0 4px 10px rgba(0, 0, 0, .9);
+    }
+    .permuta-hero .lead {
+      max-width: 60ch; margin: 0 auto 1.8rem; color: rgba(255, 255, 255, .82) !important;
+      font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.65;
+    }
+
+    /* ---------- vantaggi ---------- */
+    .vantaggi-permuta {
+      counter-reset: dp-adv;
+      margin-top: clamp(1.4rem, 3vw, 2.4rem) !important;
+      margin-bottom: clamp(1.6rem, 3vw, 2.4rem) !important;
+    }
+    .vantaggio-item {
+      position: relative; overflow: hidden; height: 100%; text-align: left !important;
+      background:
+        radial-gradient(120% 120% at 0% 0%, rgba(255, 255, 255, .06), transparent 55%),
+        linear-gradient(165deg, #141419, #0a0a0d) !important;
+      border: 1px solid rgba(255, 255, 255, .08) !important;
+      border-radius: 22px !important; padding: 1.7rem 1.4rem 1.5rem !important;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .05);
+      transition: transform .45s var(--dp-ease), border-color .35s, box-shadow .45s;
+    }
+    .vantaggio-item::before {
+      counter-increment: dp-adv; content: "0" counter(dp-adv);
+      position: absolute; top: 1.35rem; right: 1.4rem;
+      font: 700 10.5px/1 var(--dp-display); letter-spacing: .16em; color: rgba(255, 255, 255, .28);
+    }
+    .vantaggio-item i {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 54px; height: 54px; border-radius: 16px; font-size: 20px; margin-bottom: 1rem;
+      color: var(--dp-red);
+      background: linear-gradient(160deg, color-mix(in srgb, var(--dp-red) 20%, transparent), rgba(255, 255, 255, .03));
+      border: 1px solid color-mix(in srgb, var(--dp-red) 34%, transparent);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+      transition: transform .45s var(--dp-ease), box-shadow .45s;
+    }
+    .vantaggio-item h2 {
+      font-size: 1rem; font-weight: 800; letter-spacing: -.01em; color: #fff; margin-bottom: .45rem;
+    }
+    .vantaggio-item p { font-size: .84rem; line-height: 1.55; color: rgba(255, 255, 255, .64); margin: 0; }
+    @media (hover: hover) {
+      .vantaggio-item:hover {
+        transform: translateY(-6px);
+        border-color: color-mix(in srgb, var(--dp-red) 42%, transparent) !important;
+        box-shadow: 0 28px 60px rgba(0, 0, 0, .55), 0 0 0 1px color-mix(in srgb, var(--dp-red) 20%, transparent);
+      }
+      .vantaggio-item:hover i {
+        transform: translateY(-3px) scale(1.06);
+        box-shadow: 0 10px 26px color-mix(in srgb, var(--dp-red) 35%, transparent);
+      }
+    }
+
+    /* ---------- form multi-step ---------- */
+    .step-container {
+      position: relative; scroll-margin-top: calc(var(--page-header-offset, 64px) + 16px);
+      background:
+        radial-gradient(120% 120% at 0% 0%, rgba(255, 255, 255, .04), transparent 55%),
+        linear-gradient(170deg, #111115, #09090c) !important;
+      border: 1px solid rgba(255, 255, 255, .08) !important;
+      border-radius: 26px !important; padding: clamp(24px, 4vw, 48px) !important;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .05);
+      margin-bottom: clamp(2.4rem, 5vw, 4rem);
+    }
+    .step-indicator { gap: 10px; margin-bottom: 32px !important; }
+    .step-dot {
+      height: 44px; min-width: 44px; padding: 0 16px; gap: 8px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 999px; color: rgba(255, 255, 255, .72);
+      font-family: var(--dp-display); font-size: .78rem; letter-spacing: .05em;
+      transition: background .3s, border-color .3s, box-shadow .3s, color .3s;
+    }
+    .step-dot.active {
+      background: color-mix(in srgb, var(--dp-red) 18%, transparent);
+      border-color: color-mix(in srgb, var(--dp-red) 55%, transparent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--dp-red) 14%, transparent),
+                  0 8px 24px color-mix(in srgb, var(--dp-red) 20%, transparent);
+      color: #fff;
+    }
+    .step-dot.completed {
+      background: color-mix(in srgb, var(--dp-red) 9%, transparent);
+      border-color: color-mix(in srgb, var(--dp-red) 35%, transparent);
+      color: rgba(255, 255, 255, .86);
+    }
+    .step-label { font-family: var(--dp-sans); font-weight: 600; font-size: .82rem; letter-spacing: 0; color: rgba(255, 255, 255, .66); }
+    .step-dot.active .step-label { color: #fff; }
+
+    .step-container .section-title {
+      font-family: var(--dp-display); font-weight: 800;
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem); letter-spacing: -.01em; color: #fff;
+      margin-bottom: 1.4rem; padding-bottom: .75rem; position: relative;
+    }
+    .step-container .section-title::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 52px; height: 3px; border-radius: 3px;
+      background: linear-gradient(90deg, var(--dp-red), color-mix(in srgb, var(--dp-red) 38%, #fff));
+      box-shadow: 0 0 14px color-mix(in srgb, var(--dp-red) 55%, transparent);
+    }
+    .step-container .form-label {
+      color: rgba(255, 255, 255, .76); font-size: .8rem; font-weight: 600;
+      letter-spacing: .01em; margin-bottom: .4rem;
+    }
+    .step-container .form-control, .step-container .form-select {
+      background-color: rgba(255, 255, 255, .045) !important;
+      border: 1px solid rgba(255, 255, 255, .1) !important;
+      color: #fff !important; border-radius: 12px !important;
+      padding: .68rem .85rem; font-size: .92rem;
+      transition: border-color .25s, box-shadow .25s, background .25s;
+    }
+    .step-container .form-control::placeholder { color: rgba(255, 255, 255, .34); }
+    .step-container .form-select { color-scheme: dark; }
+    .step-container .form-select option { background: #121216; color: #fff; }
+    .step-container .form-control:focus, .step-container .form-select:focus {
+      border-color: color-mix(in srgb, var(--dp-red) 60%, transparent) !important;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--dp-red) 15%, transparent) !important;
+      background-color: rgba(255, 255, 255, .06) !important;
+    }
+    .step-container .form-control.is-invalid, .step-container .form-select.is-invalid {
+      border-color: #f87171 !important;
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, .16) !important;
+    }
+    .step-container input[type=file]::file-selector-button {
+      background: rgba(255, 255, 255, .08); color: #fff;
+      border: 1px solid rgba(255, 255, 255, .12); border-radius: 9px;
+      padding: .35rem .7rem; margin-right: .75rem; font-size: .82rem; cursor: pointer;
+    }
+    .custom-check-group {
+      background: rgba(255, 255, 255, .03) !important;
+      border: 1px solid rgba(255, 255, 255, .08) !important;
+      border-radius: 14px !important; padding: 14px 16px !important;
+      font-size: .88rem; color: rgba(255, 255, 255, .8);
+      transition: border-color .3s, background .3s;
+    }
+    .custom-check-group:focus-within {
+      border-color: color-mix(in srgb, var(--dp-red) 40%, transparent) !important;
+      background: rgba(255, 255, 255, .045) !important;
+    }
+    .step-container .form-check-input {
+      background-color: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .22);
+      width: 2.6em; height: 1.4em; cursor: pointer;
+    }
+    .step-container .form-check-input:checked {
+      background-color: var(--dp-red) !important; border-color: var(--dp-red) !important;
+    }
+    .step-container .form-check-input:focus {
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--dp-red) 25%, transparent);
+      border-color: var(--dp-red);
+    }
+    .form-check-label { color: rgba(255, 255, 255, .78); font-size: .86rem; line-height: 1.55; }
+    .form-check-label a { color: var(--dp-red); text-decoration: none; }
+    .form-check-label a:hover { text-decoration: underline; }
+
+    .step-container .btn-action, .step-container .btn-next,
+    .step-container .btn-prev, .step-container .btn-submit {
+      border-radius: 999px !important; font: 700 11px/1 var(--dp-display);
+      letter-spacing: .14em; text-transform: uppercase; padding: 15px 28px !important;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .step-container .btn-next {
+      background: linear-gradient(135deg, var(--dp-red), color-mix(in srgb, var(--dp-red) 68%, #000)) !important;
+      border: 0 !important; color: #fff !important;
+      box-shadow: 0 12px 30px color-mix(in srgb, var(--dp-red) 30%, transparent);
+    }
+    .step-container .btn-next:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px color-mix(in srgb, var(--dp-red) 44%, transparent);
+      color: #fff !important;
+    }
+    .step-container .btn-prev {
+      background: rgba(255, 255, 255, .05) !important;
+      border: 1px solid rgba(255, 255, 255, .14) !important; color: #fff !important;
+    }
+    .step-container .btn-prev:hover {
+      background: rgba(255, 255, 255, .09) !important; transform: translateY(-2px); color: #fff !important;
+    }
+    .step-container .btn-submit {
+      background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+      border: 0 !important; color: #fff !important;
+      box-shadow: 0 12px 30px rgba(34, 197, 94, .22);
+    }
+    .step-container .btn-submit:hover {
+      transform: translateY(-2px); box-shadow: 0 16px 38px rgba(34, 197, 94, .32);
+    }
+    .step-container .btn-submit:disabled { opacity: .65; transform: none; }
+    .preview-image { border-radius: 14px !important; border: 1px solid rgba(255, 255, 255, .12) !important; }
+    .step-container .alert {
+      border-radius: 16px !important; border: 1px solid transparent; font-size: .9rem; padding: 1rem 1.2rem;
+    }
+    .step-container .alert-success {
+      background: rgba(34, 197, 94, .1) !important; border-color: rgba(34, 197, 94, .35) !important; color: #bbf7d0 !important;
+    }
+    .step-container .alert-danger {
+      background: rgba(239, 68, 68, .1) !important; border-color: rgba(239, 68, 68, .35) !important; color: #fecaca !important;
+    }
+    .main-footer { margin-top: clamp(2rem, 5vw, 4rem); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .permuta-hero::before { animation: none; }
+      .form-step.active { animation: none; }
+      .vantaggio-item, .step-dot, .vantaggio-item i,
+      .step-container .btn-next, .step-container .btn-prev, .step-container .btn-submit { transition: none; }
+      .vantaggio-item:hover { transform: none; }
+    }
+  </style>
   <!-- Gestione consenso cookie (Silktide) -->
   <link rel="stylesheet" href="/cookie-banner/silktide-consent-manager.css">
   <script src="/cookie-banner/silktide-consent-manager.js"></script>
   <script src="/cookie-banner/consent-init.js"></script>
 </head>
-<body>
+<body class="dp-permuta">
+  <script>
+    document.documentElement.classList.add('dp-page-js');
+    setTimeout(function () { document.documentElement.classList.add('dp-page-safe'); }, 2800);
+  </script>
+  <div class="dp-progress" id="dpProgress" aria-hidden="true"></div>
 
   <!-- NAVBAR -->
   <header class="main-header">
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" aria-label="Navigazione principale">
       <div class="container">
         <a class="navbar-brand d-flex align-items-center" href="/">
           <img 
@@ -297,24 +541,26 @@
             alt="DP CARS Logo" 
             class="brand-logo me-2"
             loading="lazy"
+            width="50"
+            height="50"
           >
           <div class="brand-text d-flex flex-column">
             <span class="brand-name">DP CARS</span>
             <span class="brand-tagline">MARCIANISE</span>
           </div>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Apri menu">
           <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
           <ul class="navbar-nav ms-auto align-items-center">
             <li class="nav-item"><a class="nav-link" href="/#inventory">Auto</a></li>
             <li class="nav-item"><a class="nav-link" href="/#inventory">Moto</a></li>
-            <li class="nav-item"><a class="nav-link active" href="/permuta.html">Permuta</a></li>
+            <li class="nav-item"><a class="nav-link active" href="/permuta.html" aria-current="page">Permuta</a></li>
             <li class="nav-item"><a class="nav-link" href="/#chi-siamo">Chi Siamo</a></li>
             <li class="nav-item"><a class="nav-link" href="/blog.html">Blog</a></li>
-            <li class="nav-item ms-lg-3">
-              <a href="/#contact" class="btn btn-primary">Contatti</a>
+            <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+              <a href="/#contact" class="btn btn-primary"><i class="fas fa-paper-plane me-1"></i> Contatti</a>
             </li>
           </ul>
         </div>
@@ -323,10 +569,15 @@
   </header>
 
   <!-- HERO -->
-  <section class="permuta-hero" data-aos="fade-in">
+  <section class="permuta-hero dp-page-hero" aria-labelledby="permutaHeroTitle">
     <div class="container">
-      <h1>Permuta la tua auto con <span class="text-primary-custom">DP Cars</span></h1>
+      <span class="dp-hero-kicker">Valutazione gratuita</span>
+      <h1 id="permutaHeroTitle" data-dp-split>Permuta la tua auto con <span class="text-primary-custom dp-accent">DP Cars</span></h1>
       <p class="lead">Compila il form con i dati del tuo veicolo e ti contatteremo per una valutazione preliminare professionale e gratuita.</p>
+      <div class="dp-hero-actions">
+        <a href="#permuta-form" class="btn btn-primary btn-lg"><i class="fas fa-file-signature me-2"></i>Inizia la valutazione</a>
+        <a href="/#inventory" class="btn btn-outline-light btn-lg"><i class="fas fa-car me-2"></i>Vedi l'inventario</a>
+      </div>
     </div>
   </section>
 
@@ -365,7 +616,7 @@
     </div>
 
     <!-- FORM MULTI-STEP -->
-    <div class="step-container" data-aos="fade-up">
+    <div class="step-container" id="permuta-form" data-aos="fade-up">
       <div class="step-indicator">
         <div class="step-dot active" data-step="1">1 <span class="step-label">Dati Personali</span></div>
         <div class="step-dot" data-step="2">2 <span class="step-label">Dati Veicolo</span></div>
@@ -900,5 +1151,6 @@
       }
     });
   </script>
+  <script src="/dp-pages.js"></script>
 </body>
 </html>
