@@ -1199,6 +1199,7 @@ section.bg-dark-custom{background:transparent!important}
   transition:transform .45s var(--dp-ease),box-shadow .45s}
 .vantaggio-card:hover .vantaggio-icon{transform:translateY(-3px) scale(1.06);box-shadow:0 10px 28px color-mix(in srgb,var(--dp-red) 35%,transparent)}
 .vantaggio-card h3{font-size:1.12rem;font-weight:800;letter-spacing:-.01em;margin-bottom:.55rem}
+.vantaggio-card h3:last-child{margin-bottom:0}
 .vantaggio-card p{font-size:.92rem;line-height:1.6;color:rgba(255,255,255,.68);margin-bottom:0}
 
 /* ---------- Chi siamo */
@@ -3141,6 +3142,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const freeIcons = { 'shield-check': 'shield-halved' };
                 const icona = freeIcons[item.icona] || item.icona || 'shield-halved'; // fallback free FA6
                 const slug = item.slug || '';
+                const anteprima = (item.anteprima || '').trim();
                 const link = slug ? `/vantaggi/${slug}.html` : '#'; // aggiungi .html per servire i file statici
                 const delay = index * 100; // Inizia da 0 (0, 100, 200...) per la prima card
 
@@ -3151,7 +3153,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                 <i class="fas fa-${icona}"></i>
                             </div>
                             <h3>${item.titolo || 'Titolo mancante'}</h3>
-                            <p>${item.anteprima || 'Descrizione non disponibile'}</p>
+                            ${anteprima ? `<p>${anteprima}</p>` : ''}
                         </div>
                     </a>
                 `;
