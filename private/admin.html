@@ -537,6 +537,20 @@
       border: 3px solid rgba(255,255,255,0.1);
     }
     .theme-card .theme-circle-custom { background: conic-gradient(from 40deg, #e11d48, #f97316, #d4af37, #2563eb, #e11d48); }
+    /* La card del colore personalizzato occupa l'intera riga: niente testo fuori dalla card */
+    .theme-card[data-theme="custom"] {
+      grid-column: 1 / -1;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: .35rem 1rem; text-align: left; padding: 1.1rem 1.5rem;
+    }
+    .theme-card[data-theme="custom"] .theme-circle { width: 44px; height: 44px; margin: 0; }
+    .theme-card[data-theme="custom"] strong,
+    .theme-card[data-theme="custom"] > span { margin: 0; }
+    .theme-card[data-theme="custom"] .custom-color-row { margin: 0 0 0 auto; }
+    @media (max-width: 768px) {
+      .theme-card[data-theme="custom"] { justify-content: flex-start; }
+      .theme-card[data-theme="custom"] .custom-color-row { margin: 0; }
+    }
     .custom-color-row { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:.6rem; }
     .custom-color-row input[type="color"] {
       width:36px; height:28px; padding:0; border:1px solid rgba(255,255,255,.2);
