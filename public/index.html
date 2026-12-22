@@ -997,10 +997,6 @@ i.fa-handshake{--dp-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
   box-shadow:0 0 18px color-mix(in srgb,var(--dp-red) 60%,transparent)}
 .filters-title .dp-kw-hero{color:var(--dp-red);
   text-shadow:0 0 30px color-mix(in srgb,var(--dp-red) 55%,transparent)}
-.filters-title .dp-kw-tag{font-size:.66em;padding:.12em .42em;border-radius:.4em;
-  background:color-mix(in srgb,var(--dp-red) 16%,transparent);
-  border:1px solid color-mix(in srgb,var(--dp-red) 48%,transparent);
-  box-shadow:0 0 22px color-mix(in srgb,var(--dp-red) 16%,transparent)}
 .filters-section .row{gap:1rem 0}
 .filter-group{display:flex;flex-direction:column;gap:9px}
 .filter-group .form-label{display:flex;align-items:center;gap:8px;margin:0;
@@ -3468,7 +3464,6 @@ document.addEventListener('DOMContentLoaded', function () {
           h.querySelectorAll('.dp-word__i').forEach((w) => {
             const t = w.textContent.toLowerCase().replace(/[^a-zà-ù]/g, '');
             if (t === 'garage') w.classList.add('dp-kw-hero');
-            else if (t === 'auto' || t === 'moto') w.classList.add('dp-kw-tag');
           });
         }
         io.observe(h);

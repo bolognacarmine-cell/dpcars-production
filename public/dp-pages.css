@@ -412,6 +412,69 @@ select:focus-visible, textarea:focus-visible {
 #silktide-wrapper .st-button { border-radius: 999px !important; font-weight: 700 !important; letter-spacing: .01em; }
 #silktide-banner a, #silktide-modal a { text-decoration: none !important; }
 
+/* ---------- pagine legali ---------- */
+.dp-legal-wrap { max-width: 980px; margin: 0 auto; padding: clamp(26px, 4vw, 48px) 15px clamp(40px, 5vw, 64px); }
+.dp-legal-wrap h2 {
+  position: relative; color: #fff !important; font-weight: 800; letter-spacing: -.01em;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem) !important; line-height: 1.3;
+  margin: 2.3rem 0 .9rem !important; padding-bottom: .65rem;
+}
+.dp-legal-wrap h2::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 48px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--dp-red), color-mix(in srgb, var(--dp-red) 38%, #fff));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--dp-red) 55%, transparent);
+}
+.dp-legal-wrap h3 { color: #fff !important; font-weight: 800; font-size: 1.08rem !important; margin-top: 1.6rem; }
+.dp-legal-wrap p, .dp-legal-wrap li, .dp-legal-wrap td { color: rgba(255, 255, 255, .76) !important; line-height: 1.8; }
+.dp-legal-wrap strong { color: #fff; }
+.dp-legal-wrap a { color: var(--dp-red); text-decoration: none; }
+.dp-legal-wrap a:hover { text-decoration: underline; }
+.dp-legal-wrap ul, .dp-legal-wrap ol { padding-left: 1.2rem; }
+.dp-legal-wrap .last-update { color: rgba(255, 255, 255, .48) !important; font-style: italic; font-size: .86rem; }
+.dp-legal-wrap .note {
+  background: linear-gradient(120deg, color-mix(in srgb, var(--dp-red) 12%, transparent), rgba(255, 255, 255, .02)) !important;
+  border: 1px solid color-mix(in srgb, var(--dp-red) 30%, transparent) !important;
+  border-radius: 16px !important; padding: 1rem 1.2rem !important;
+  color: rgba(255, 255, 255, .8) !important; font-size: .9rem; line-height: 1.7;
+}
+.dp-legal-wrap .note strong { color: #fff; }
+.dp-legal-wrap .table-responsive { border-radius: 18px; border: 1px solid rgba(255, 255, 255, .08); overflow: hidden; }
+.dp-legal-wrap table {
+  width: 100%; margin: 1.2rem 0; border-collapse: collapse; font-size: .88rem;
+  background: rgba(255, 255, 255, .02); border-radius: 16px; overflow: hidden;
+}
+.dp-legal-wrap th {
+  background: color-mix(in srgb, var(--dp-red) 12%, #0c0c0f) !important;
+  color: #fff !important; font-weight: 700 !important; font-size: .78rem;
+  letter-spacing: .06em; text-transform: uppercase;
+  padding: .85rem .9rem !important; border: 1px solid rgba(255, 255, 255, .09) !important;
+  vertical-align: top;
+}
+.dp-legal-wrap td {
+  padding: .8rem .9rem !important; border: 1px solid rgba(255, 255, 255, .07) !important;
+  vertical-align: top; background: transparent;
+}
+.dp-legal-wrap tbody tr:nth-child(even) td { background: rgba(255, 255, 255, .025); }
+.dp-legal-wrap tbody tr:hover td { background: rgba(255, 255, 255, .04); }
+.dp-legal-wrap .table-dark { --bs-table-bg: transparent; margin-bottom: 0 !important; }
+.dp-legal-wrap .table-dark > :not(caption) > * > * { border-color: rgba(255, 255, 255, .07) !important; }
+.dp-legal-wrap .table-dark > thead th {
+  background: color-mix(in srgb, var(--dp-red) 12%, #0c0c0f) !important;
+  color: #fff !important;
+}
+.dp-legal-wrap .table-dark > tbody td { color: rgba(255, 255, 255, .76) !important; }
+.dp-legal-wrap .table-dark > tbody tr:hover > * { background: rgba(255, 255, 255, .04) !important; }
+.dp-legal-wrap .btn-home {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: linear-gradient(135deg, var(--dp-red), color-mix(in srgb, var(--dp-red) 72%, #000)) !important;
+  color: #fff !important; border-radius: 999px; padding: .72rem 1.4rem;
+  font: 700 11px/1 var(--dp-display); letter-spacing: .14em; text-transform: uppercase;
+  text-decoration: none !important; border: 0;
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--dp-red) 30%, transparent);
+  transition: transform .3s var(--dp-ease), box-shadow .3s;
+}
+.dp-legal-wrap .btn-home:hover { transform: translateY(-2px); box-shadow: 0 16px 38px color-mix(in srgb, var(--dp-red) 44%, transparent); }
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .dp-hero-kicker::before, .navbar-brand::before { animation: none; }

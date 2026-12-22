@@ -120,7 +120,7 @@
     top.className = 'dp-top';
     top.id = 'dpTop';
     top.setAttribute('aria-label', 'Torna su');
-    top.innerHTML = '<i class="fas fa-arrow-up" aria-hidden="true"></i>';
+    top.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
     document.body.appendChild(top);
   }
   var tTick = false;

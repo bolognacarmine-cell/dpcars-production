@@ -536,6 +536,53 @@
       margin: 0 auto 1rem;
       border: 3px solid rgba(255,255,255,0.1);
     }
+    .theme-card .theme-circle-custom { background: conic-gradient(from 40deg, #e11d48, #f97316, #d4af37, #2563eb, #e11d48); }
+    .custom-color-row { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:.6rem; }
+    .custom-color-row input[type="color"] {
+      width:36px; height:28px; padding:0; border:1px solid rgba(255,255,255,.2);
+      border-radius:8px; background:transparent; cursor:pointer;
+    }
+    .custom-color-row input[type="color"]::-webkit-color-swatch-wrapper { padding:2px; }
+    .custom-color-row input[type="color"]::-webkit-color-swatch { border:0; border-radius:6px; }
+    .custom-color-row output { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.78rem; color:rgba(255,255,255,.75); }
+
+    /* ANTEPRIMA TEMA */
+    .theme-preview {
+      --tp-primary:#e11d48; --tp-accent:#b91c1c; --tp-secondary:#38bdf8;
+      margin-top:2rem; border-radius:20px; overflow:hidden;
+      border:1px solid rgba(255,255,255,.1); background:#0b0b0e;
+      box-shadow:0 20px 50px rgba(0,0,0,.45);
+    }
+    .tp-nav { display:flex; align-items:center; gap:10px; padding:.7rem 1rem; background:rgba(8,8,10,.92); border-bottom:1px solid rgba(255,255,255,.07); font-size:.7rem; }
+    .tp-logo { width:28px; height:21px; border-radius:5px; flex:0 0 auto;
+      background:linear-gradient(135deg,var(--tp-primary),var(--tp-accent));
+      box-shadow:0 0 14px color-mix(in srgb,var(--tp-primary) 50%,transparent); }
+    .tp-brand { font-weight:900; letter-spacing:.12em; font-size:.66rem; line-height:1.1; }
+    .tp-brand small { display:block; font-size:.48rem; letter-spacing:.22em; opacity:.6; font-weight:700; }
+    .tp-links { margin-left:auto; display:flex; gap:12px; opacity:.55; }
+    .tp-cta { padding:.34rem .8rem; border-radius:999px; background:var(--tp-primary); color:#fff;
+      font-weight:800; font-size:.56rem; letter-spacing:.1em; text-transform:uppercase;
+      box-shadow:0 6px 16px color-mix(in srgb,var(--tp-primary) 40%,transparent); }
+    .tp-hero { padding:1.5rem 1rem 1.25rem; text-align:center;
+      background:radial-gradient(80% 130% at 50% 0%, color-mix(in srgb,var(--tp-primary) 18%,transparent), transparent 60%),#07070a; }
+    .tp-kicker { display:inline-block; font-size:.48rem; letter-spacing:.24em; text-transform:uppercase; opacity:.75;
+      border:1px solid rgba(255,255,255,.16); padding:4px 8px; border-radius:999px; margin-bottom:.6rem; }
+    .tp-title { font-weight:900; text-transform:uppercase; letter-spacing:-.02em; font-size:1.05rem; line-height:1.05; margin-bottom:.7rem; }
+    .tp-title em { font-style:normal; color:var(--tp-primary);
+      text-shadow:0 0 20px color-mix(in srgb,var(--tp-primary) 55%,transparent); }
+    .tp-actions { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+    .tp-btn { padding:.42rem .95rem; border-radius:999px; font-size:.56rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .tp-btn.primary { background:linear-gradient(135deg,var(--tp-primary),var(--tp-accent));
+      box-shadow:0 8px 20px color-mix(in srgb,var(--tp-primary) 35%,transparent); }
+    .tp-btn.ghost { border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.04); }
+    .tp-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:0 1rem 1rem; }
+    .tp-card { height:46px; border-radius:10px; background:linear-gradient(165deg,#141419,#0a0a0d); border:1px solid rgba(255,255,255,.08); padding:8px; }
+    .tp-card.hi { border-color:color-mix(in srgb,var(--tp-primary) 45%,transparent); }
+    .tp-badge { display:block; height:7px; width:62%; border-radius:99px; background:color-mix(in srgb,var(--tp-primary) 65%,transparent); }
+    .tp-badge.dim { width:40%; margin-top:5px; background:rgba(255,255,255,.16); }
+    .contrast-info { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:1rem;
+      font-size:.82rem; color:rgba(255,255,255,.7); text-align:center; }
+    .contrast-dot { width:12px; height:12px; border-radius:50%; flex:0 0 auto; background:#10B981; box-shadow:0 0 10px currentColor; }
 
     @media (max-width: 768px) {
       .admin-tabs {
@@ -701,7 +748,7 @@
 
   <h2>🎨 Aspetto del Sito</h2>
   <div class="veicolo">
-    <p style="margin-bottom: 1.5rem; color: rgba(255,255,255,0.7);">Scegli il colore principale che darà un tocco nuovo al tuo sito. Il cambiamento è istantaneo per tutti gli utenti.</p>
+    <p style="margin-bottom: 1.5rem; color: rgba(255,255,255,0.7);">Scegli il colore principale del sito: usa un preset o il selettore per un colore personalizzato. L'anteprima qui sotto mostra subito il risultato; il colore viene applicato alle pagine al successivo caricamento.</p>
     
     <div id="theme-grid" class="theme-grid">
       <!-- Theme Card: Blue -->
@@ -731,11 +778,51 @@
         <strong style="display:block; color: #fff;">Luxury Gold</strong>
         <span style="font-size: 0.8rem; opacity: 0.6;">Elegante & Premium</span>
       </div>
+
+      <!-- Theme Card: Custom -->
+      <div class="theme-card" data-theme="custom">
+        <div class="theme-circle theme-circle-custom" id="custom-circle"></div>
+        <strong style="display:block; color: #fff;">Personalizzato</strong>
+        <span style="font-size: 0.8rem; opacity: 0.6;">Scegli il tuo colore</span>
+        <div class="custom-color-row">
+          <input type="color" id="custom-color" value="#e11d48" aria-label="Colore principale personalizzato">
+          <output id="custom-color-value" for="custom-color">#e11d48</output>
+        </div>
+      </div>
+    </div>
+
+    <!-- Anteprima dal vivo -->
+    <div class="theme-preview" id="theme-preview" aria-hidden="true">
+      <div class="tp-nav">
+        <span class="tp-logo"></span>
+        <span class="tp-brand">DP CARS<small>MARCIANISE</small></span>
+        <span class="tp-links d-none d-sm-flex"><span>Home</span><span>Inventario</span><span>Permuta</span><span>Blog</span></span>
+        <span class="tp-cta">Richiedi</span>
+      </div>
+      <div class="tp-hero">
+        <span class="tp-kicker">DP Cars &middot; Marcianise</span>
+        <div class="tp-title">La tua prossima <em>auto</em> parte da qui</div>
+        <div class="tp-actions">
+          <span class="tp-btn primary">Scopri l'inventario</span>
+          <span class="tp-btn ghost">Contattaci</span>
+        </div>
+      </div>
+      <div class="tp-cards">
+        <div class="tp-card hi"><span class="tp-badge"></span><span class="tp-badge dim"></span></div>
+        <div class="tp-card"><span class="tp-badge"></span><span class="tp-badge dim"></span></div>
+        <div class="tp-card"><span class="tp-badge"></span><span class="tp-badge dim"></span></div>
+      </div>
+    </div>
+
+    <div class="contrast-info" id="contrast-info">
+      <span class="contrast-dot" id="contrast-dot"></span>
+      <span>Testo bianco sul colore principale: <strong id="contrast-ratio">--</strong> <span id="contrast-label"></span></span>
     </div>
 
     <div style="margin-top: 2rem; text-align: center;">
       <p id="theme-status" style="margin-bottom: 1rem; font-weight: bold; color: #10B981; display: none;">✅ Tema aggiornato!</p>
       <button id="save-theme-btn" type="button" class="tab-btn" style="width: auto; padding: 1rem 3rem;">💾 SALVA CONFIGURAZIONE</button>
+      <button id="reset-theme-btn" type="button" class="btn btn-link" style="display:block; margin:.8rem auto 0; color:rgba(255,255,255,.6); text-decoration:none; font-size:.85rem;">↺ Ripristina Sport Red</button>
     </div>
   </div>
 </div>
@@ -902,7 +989,8 @@ function switchTab(tabId) {
 // ==============================
 // PERSONALIZZAZIONE (THEME)
 // ==============================
-let selectedTheme = 'blue';
+let selectedTheme = 'red';
+let customColor = '#e11d48';
 
 const THEMES = {
   blue: { primary: '#2563eb', accent: '#1d4ed8', secondary: '#60a5fa' },
@@ -911,25 +999,93 @@ const THEMES = {
   gold: { primary: '#d4af37', accent: '#b8860b', secondary: '#fde047' }
 };
 
+function hexToRgb(hex) {
+  const h = String(hex || '').replace('#', '').trim();
+  const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h.padEnd(6, '0').slice(0, 6);
+  return [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16) || 0);
+}
+
+function mixHex(hex, target, amount) {
+  const a = hexToRgb(hex), b = hexToRgb(target);
+  return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * amount).toString(16).padStart(2, '0')).join('');
+}
+
+function themeColors() {
+  if (selectedTheme === 'custom') {
+    return { primary: customColor, accent: mixHex(customColor, '#000000', .22), secondary: mixHex(customColor, '#ffffff', .35) };
+  }
+  return THEMES[selectedTheme] || THEMES.red;
+}
+
+function luminance(hex) {
+  const [r, g, b] = hexToRgb(hex).map(v => {
+    v /= 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrastRatio(a, b) {
+  const l1 = luminance(a), l2 = luminance(b);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
 async function caricaImpostazioni() {
   try {
     const res = await fetch(`${API_BASE}/api/config/theme`);
     if (res.ok) {
       const data = await res.json();
-      selectedTheme = data.value || 'blue';
+      let v = data.value;
+      if (typeof v === 'string' && v.trim().startsWith('{')) {
+        try { v = JSON.parse(v); } catch (e) { v = null; }
+      }
+      if (v && typeof v === 'object' && /^#[0-9a-f]{6}$/i.test(v.primary || '')) {
+        selectedTheme = 'custom';
+        customColor = v.primary;
+        const input = document.getElementById('custom-color');
+        if (input) input.value = customColor;
+      } else {
+        selectedTheme = THEMES[v] ? v : 'red';
+      }
       updateThemeUI();
     }
   } catch (err) { console.error('Errore caricamento tema:', err); }
 }
 
 function updateThemeUI() {
+  const colors = themeColors();
+
   document.querySelectorAll('.theme-card').forEach(card => {
-    if (card.dataset.theme === selectedTheme) {
-      card.classList.add('active');
-    } else {
-      card.classList.remove('active');
-    }
+    card.classList.toggle('active', card.dataset.theme === selectedTheme);
   });
+
+  const preview = document.getElementById('theme-preview');
+  if (preview) {
+    preview.style.setProperty('--tp-primary', colors.primary);
+    preview.style.setProperty('--tp-accent', colors.accent);
+    preview.style.setProperty('--tp-secondary', colors.secondary);
+  }
+
+  const circle = document.getElementById('custom-circle');
+  if (circle) {
+    circle.style.background = customColor;
+    circle.style.boxShadow = `0 0 20px ${customColor}80`;
+  }
+  const valueOut = document.getElementById('custom-color-value');
+  if (valueOut) valueOut.textContent = customColor;
+
+  const ratio = contrastRatio(colors.primary, '#ffffff');
+  const ratioEl = document.getElementById('contrast-ratio');
+  const labelEl = document.getElementById('contrast-label');
+  const dot = document.getElementById('contrast-dot');
+  if (ratioEl) ratioEl.textContent = ratio.toFixed(2) + ':1';
+  if (labelEl) {
+    labelEl.textContent = ratio >= 4.5 ? '(ottimo)' : ratio >= 3 ? '(ok solo per testi grandi)' : '(basso: scegli una tonalità più scura)';
+  }
+  if (dot) {
+    dot.style.background = ratio >= 4.5 ? '#10B981' : ratio >= 3 ? '#F59E0B' : '#EF4444';
+    dot.style.color = dot.style.background;
+  }
 }
 
 document.querySelectorAll('.theme-card').forEach(card => {
@@ -939,6 +1095,26 @@ document.querySelectorAll('.theme-card').forEach(card => {
   });
 });
 
+const customColorInput = document.getElementById('custom-color');
+if (customColorInput) {
+  customColorInput.addEventListener('click', (e) => e.stopPropagation());
+  customColorInput.addEventListener('input', (e) => {
+    customColor = e.target.value;
+    selectedTheme = 'custom';
+    updateThemeUI();
+  });
+}
+
+const resetThemeBtn = document.getElementById('reset-theme-btn');
+if (resetThemeBtn) {
+  resetThemeBtn.addEventListener('click', () => {
+    selectedTheme = 'red';
+    customColor = '#e11d48';
+    if (customColorInput) customColorInput.value = customColor;
+    updateThemeUI();
+  });
+}
+
 document.getElementById('save-theme-btn').addEventListener('click', async () => {
   const btn = document.getElementById('save-theme-btn');
   const status = document.getElementById('theme-status');
@@ -947,10 +1123,14 @@ document.getElementById('save-theme-btn').addEventListener('click', async () => 
   btn.textContent = 'SALVATAGGIO...';
 
   try {
+    const value = selectedTheme === 'custom'
+      ? { type: 'custom', ...themeColors() }
+      : selectedTheme;
+
     const res = await fetch(`${API_BASE}/api/config`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: 'theme', value: selectedTheme })
+      body: JSON.stringify({ key: 'theme', value })
     });
     
     if (res.ok) {

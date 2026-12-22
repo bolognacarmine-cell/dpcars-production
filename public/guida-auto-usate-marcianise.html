@@ -16,16 +16,88 @@
   <link rel="stylesheet" href="style.css">
   <style>
     :root { --primary-sport: #e11d48; }
-    body { padding-top: 80px; line-height: 1.8; }
+    body { padding-top: 0 !important; line-height: 1.8; }
     .hero-accent { color: var(--primary-sport); }
     .table-dark-custom { background: #1a1a1a; }
-    .content-section { padding: 4rem 0; }
+    .content-section { padding: 0 0 2rem; }
     .answer-box { 
       background: rgba(225, 29, 72, 0.1); 
       border-left: 5px solid var(--primary-sport); 
       padding: 2rem; 
       margin-bottom: 2rem;
       border-radius: 0 12px 12px 0;
+    }
+  </style>
+  <link rel="stylesheet" href="/dp-pages.css">
+  <style id="dp-guida-effects">
+    body { padding-top: 0 !important; }
+    main.container { padding-top: clamp(28px, 4vw, 48px) !important; padding-bottom: clamp(40px, 5vw, 64px) !important; max-width: 1040px; }
+    .dp-guida-hero { padding-bottom: clamp(48px, 6vw, 76px) !important; }
+    article > h2, article .content-section > h2 {
+      position: relative; color: #fff !important; font-weight: 800; letter-spacing: -.01em;
+      line-height: 1.24; margin-top: 2.6rem !important; margin-bottom: 1rem !important;
+      padding-bottom: .7rem; font-size: clamp(1.25rem, 2.4vw, 1.7rem) !important;
+    }
+    article > h2::after, article .content-section > h2::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 52px; height: 3px; border-radius: 3px;
+      background: linear-gradient(90deg, var(--dp-red), color-mix(in srgb, var(--dp-red) 38%, #fff));
+      box-shadow: 0 0 14px color-mix(in srgb, var(--dp-red) 55%, transparent);
+    }
+    article h3 { color: #fff !important; font-weight: 800; font-size: 1.12rem !important; letter-spacing: -.01em; }
+    article p { color: rgba(255, 255, 255, .78); line-height: 1.85; }
+    article strong { color: #fff; }
+    article ul, article ol { color: rgba(255, 255, 255, .78); padding-left: 1.2rem; line-height: 1.8; }
+    article li { margin-bottom: .5rem; }
+    article li strong { color: #fff; }
+    .answer-box {
+      position: relative; overflow: hidden;
+      background: linear-gradient(120deg, color-mix(in srgb, var(--dp-red) 14%, transparent), rgba(255, 255, 255, .02)) !important;
+      border: 1px solid color-mix(in srgb, var(--dp-red) 30%, transparent) !important;
+      border-left: 5px solid var(--dp-red) !important;
+      border-radius: 20px !important; padding: clamp(1.3rem, 3vw, 2rem) !important;
+      margin-bottom: 2rem; box-shadow: 0 18px 44px rgba(0, 0, 0, .35);
+    }
+    .answer-box .lead { color: rgba(255, 255, 255, .84) !important; line-height: 1.75; font-size: 1.02rem; }
+    .table-responsive {
+      border-radius: 20px; border: 1px solid rgba(255, 255, 255, .08);
+      background: linear-gradient(170deg, #111115, #09090c); overflow: hidden;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, .4);
+    }
+    .table-dark { --bs-table-bg: transparent; --bs-table-color: rgba(255, 255, 255, .82); margin-bottom: 0 !important; }
+    .table-dark > thead th {
+      background: color-mix(in srgb, var(--dp-red) 12%, #0c0c0f) !important;
+      color: #fff !important; font: 700 10.5px/1.2 var(--dp-display, sans-serif);
+      letter-spacing: .14em; text-transform: uppercase; padding: 1rem 1.1rem; border-color: rgba(255, 255, 255, .08) !important;
+    }
+    .table-dark > tbody td { padding: .95rem 1.1rem; border-color: rgba(255, 255, 255, .06) !important; vertical-align: middle; }
+    .table-dark > tbody tr { transition: background .25s; }
+    .table-dark > tbody tr:hover > * { background: rgba(255, 255, 255, .04) !important; }
+    .table-dark > tbody td:first-child { color: #fff; font-weight: 600; }
+    .accordion { display: flex; flex-direction: column; gap: .7rem; }
+    .accordion-item {
+      border-radius: 16px !important; overflow: hidden;
+      background: rgba(255, 255, 255, .03) !important;
+      border: 1px solid rgba(255, 255, 255, .08) !important;
+    }
+    .accordion-button {
+      background: transparent !important; color: #fff !important;
+      font-weight: 700 !important; font-size: .95rem; padding: 1.05rem 1.2rem;
+      box-shadow: none !important;
+    }
+    .accordion-button:focus-visible { outline: 2px solid var(--dp-red); outline-offset: -2px; border-radius: 12px; }
+    .accordion-button:not(.collapsed) { color: var(--dp-red) !important; background: color-mix(in srgb, var(--dp-red) 7%, transparent) !important; }
+    .accordion-button::after { filter: invert(1) hue-rotate(180deg); opacity: .7; }
+    .accordion-body { color: rgba(255, 255, 255, .76); font-size: .93rem; line-height: 1.7; padding-top: .2rem; }
+    .content-section .btn-primary {
+      border-radius: 999px !important; font-weight: 700; border: 0 !important;
+      background: linear-gradient(135deg, var(--dp-red), color-mix(in srgb, var(--dp-red) 72%, #000)) !important;
+      box-shadow: 0 14px 36px color-mix(in srgb, var(--dp-red) 34%, transparent);
+      transition: transform .35s var(--dp-ease), box-shadow .35s;
+    }
+    .content-section .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 44px color-mix(in srgb, var(--dp-red) 48%, transparent); }
+    @media (prefers-reduced-motion: reduce) {
+      .content-section .btn-primary, .table-dark > tbody tr { transition: none; }
+      .content-section .btn-primary:hover { transform: none; }
     }
   </style>
 
@@ -60,18 +132,55 @@
   <script src="/cookie-banner/consent-init.js"></script>
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top border-bottom border-secondary">
+  <script>
+    document.documentElement.classList.add('dp-page-js');
+    setTimeout(function () { document.documentElement.classList.add('dp-page-safe'); }, 2800);
+  </script>
+  <div class="dp-progress" id="dpProgress" aria-hidden="true"></div>
+
+  <header class="main-header">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" aria-label="Navigazione principale">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="/">
+          <img src="/logo-og.jpg" alt="DP CARS Logo" class="brand-logo me-2" width="50" height="50">
+          <div class="brand-text d-flex flex-column">
+            <span class="brand-name">DP CARS</span>
+            <span class="brand-tagline">MARCIANISE</span>
+          </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Apri menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav align-items-center">
+            <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="/#inventory">Inventario</a></li>
+            <li class="nav-item"><a class="nav-link" href="/mondo-auto.html">Mondo Auto</a></li>
+            <li class="nav-item"><a class="nav-link" href="/permuta.html">Permuta</a></li>
+            <li class="nav-item"><a class="nav-link" href="/#reviews">Recensioni</a></li>
+            <li class="nav-item"><a class="nav-link" href="/blog.html">Blog</a></li>
+            <li class="nav-item"><a class="nav-link" href="/#contact">Contatti</a></li>
+            <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a href="/#contact" class="btn btn-primary"><i class="fas fa-paper-plane me-1"></i> Richiedi</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="dp-page-hero dp-guida-hero" aria-labelledby="guidaHeroTitle">
     <div class="container">
-      <a class="navbar-brand fw-bold text-primary" href="/">DP CARS</a>
-      <a href="/" class="btn btn-outline-light btn-sm">Torna alla Home</a>
+      <span class="dp-hero-kicker">Guida all'acquisto</span>
+      <h1 id="guidaHeroTitle" data-dp-split>Auto usate a <span class="dp-accent">Marcianise</span></h1>
+      <p class="lead">Quali sono le migliori auto usate a Marcianise e come scegliere nel 2026?</p>
+      <div class="dp-hero-actions">
+        <a href="/#inventory" class="btn btn-primary btn-lg"><i class="fas fa-car me-2"></i>Vedi l'inventario</a>
+        <a href="#guida-contenuto" class="btn btn-outline-light btn-lg"><i class="fas fa-book-open me-2"></i>Leggi la guida</a>
+      </div>
     </div>
-  </nav>
+  </section>
 
-  <main class="container py-5">
+  <main class="container py-5" id="guida-contenuto">
     <article>
-      <!-- H1 Answer-First -->
-      <h1 class="display-4 fw-bold mb-4">Quali sono le migliori auto usate a Marcianise e come scegliere nel 2026?</h1>
-
       <!-- Immediate Answer Box -->
       <div class="answer-box shadow-sm">
         <p class="lead mb-0">
@@ -203,5 +312,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/dp-pages.js"></script>
 </body>
 </html>
