@@ -3231,57 +3231,104 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ---------- cursore sportiva */
   if (fine.matches) root.classList.add('dp-cursor');
 
-  /* ---------- scia di fumo */
+  /* ---------- scia di fumo (esce dallo scarico posteriore dell'auto) */
   const smoke = $('#dpSmoke');
   if (smoke && fine.matches && !reduce.matches) {
     const ctx = smoke.getContext('2d');
-    let puffs = [], raf = 0, last = 0, lx = 0, ly = 0;
+    // Il cursore è 64×27 con hotspot (2,16): lo scarico è in basso a destra.
+    const EXHAUST_X = 55, EXHAUST_Y = 3;
+    const MAX_PUFFS = 150, SPACING = 11;
+    let puffs = [], raf = 0, prevFrame = 0, started = false, emitX = 0, emitY = 0;
+
     const resize = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
-      smoke.width = innerWidth * dpr; smoke.height = innerHeight * dpr;
+      smoke.width = Math.round(innerWidth * dpr);
+      smoke.height = Math.round(innerHeight * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize(); addEventListener('resize', resize);
-    const makeSprite = (col) => {
+
+    // Sbuffi bicolore: base scura (stacca sul fondo chiaro della hero) + nucleo
+    // chiaro/tinto (stacca sul fondo scuro). Tre varianti: perla, rosso auto, blu.
+    const PALETTES = [
+      { base: 'rgba(13,16,26,',  mid: 'rgba(188,196,214,', hi: 'rgba(255,255,255,' },
+      { base: 'rgba(42,9,20,',   mid: 'rgba(255,86,116,',  hi: 'rgba(255,206,216,' },
+      { base: 'rgba(8,17,42,',   mid: 'rgba(74,139,255,',  hi: 'rgba(202,224,255,' }
+    ];
+    const blob = (x, col, alpha, spread, radius) => {
+      const cx = 64 + (Math.random() - .5) * spread;
+      const cy = 64 + (Math.random() - .5) * spread;
+      const r = radius * (.62 + Math.random() * .55);
+      const g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+      g.addColorStop(0, col + alpha + ')');
+      g.addColorStop(.52, col + (alpha * .46).toFixed(3) + ')');
+      g.addColorStop(1, col + '0)');
+      x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
+    };
+    const makeSprite = (pal) => {
       const c = document.createElement('canvas'); c.width = c.height = 128;
-      const x = c.getContext('2d'); x.filter = 'blur(5px)';
-      for (let i = 0; i < 9; i++) {
-        const r = 14 + Math.random() * 26, cx = 64 + (Math.random() - .5) * 52, cy = 64 + (Math.random() - .5) * 52;
-        const g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
-        g.addColorStop(0, col + '0.5)'); g.addColorStop(.55, col + '0.16)'); g.addColorStop(1, col + '0)');
-        x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill();
-      }
+      const x = c.getContext('2d'); x.filter = 'blur(4px)';
+      for (let i = 0; i < 7; i++) blob(x, pal.base, .30, 56, 42);
+      for (let i = 0; i < 6; i++) blob(x, pal.mid, .28, 42, 32);
+      for (let i = 0; i < 4; i++) blob(x, pal.hi, .46, 24, 22);
       return c;
     };
-    const sprites = [makeSprite('rgba(255,255,255,'), makeSprite('rgba(255,120,140,'), makeSprite('rgba(255,190,160,')];
-    const spawn = (x, y, dx, dy) => {
-      if (puffs.length > 130) puffs.shift();
-      puffs.push({ x: x + (Math.random() - .5) * 8, y: y + (Math.random() - .5) * 8,
-        vx: -dx * .04 + (Math.random() - .5) * 12, vy: -dy * .04 - 8 + (Math.random() - .5) * 8,
-        r: 8 + Math.random() * 10, born: performance.now(), life: 900 + Math.random() * 700,
-        sp: sprites[Math.random() < .72 ? 0 : (Math.random() < .6 ? 1 : 2)],
-        rot: Math.random() * 6.28, spin: (Math.random() - .5) * 1.2 });
+    // 50% perla, 33% rosso auto, 17% blu brand
+    const sprites = [
+      makeSprite(PALETTES[0]), makeSprite(PALETTES[0]), makeSprite(PALETTES[0]),
+      makeSprite(PALETTES[1]), makeSprite(PALETTES[1]), makeSprite(PALETTES[2])
+    ];
+
+    const spawn = (x, y, born) => {
+      if (puffs.length >= MAX_PUFFS) puffs.shift();
+      puffs.push({
+        x: x + (Math.random() - .5) * 5, y: y + (Math.random() - .5) * 5,
+        vx: 20 + Math.random() * 26, vy: -12 + Math.random() * 14,
+        r: 5 + Math.random() * 5, grow: 28 + Math.random() * 30,
+        born, life: 1000 + Math.random() * 650,
+        sp: sprites[(Math.random() * sprites.length) | 0],
+        rot: Math.random() * 6.283, spin: (Math.random() - .5) * .9
+      });
     };
-    addEventListener('pointermove', (e) => {
-      const dx = e.clientX - lx, dy = e.clientY - ly;
-      if (Math.hypot(dx, dy) < 3) return;
-      lx = e.clientX; ly = e.clientY;
-      const now = performance.now();
-      if (now - last < 16) return;
-      last = now; spawn(e.clientX, e.clientY, dx, dy);
-    }, { passive: true });
+    const emit = (x, y, now) => {
+      if (!started) { started = true; emitX = x; emitY = y; spawn(x, y, now); return; }
+      const dx = x - emitX, dy = y - emitY, dist = Math.hypot(dx, dy);
+      if (dist < SPACING) return;
+      const n = Math.min(6, Math.floor(dist / SPACING));
+      for (let i = 1; i <= n; i++) {
+        const k = i / n;
+        spawn(emitX + dx * k, emitY + dy * k, now - (n - i) * 8);
+      }
+      emitX = x; emitY = y;
+    };
     const draw = (now) => {
+      const dt = Math.min(.034, Math.max(.001, (now - prevFrame) / 1000));
+      prevFrame = now;
       ctx.clearRect(0, 0, innerWidth, innerHeight);
-      puffs = puffs.filter((p) => now - p.born < p.life);
+      let alive = 0;
       for (const p of puffs) {
-        const t = (now - p.born) / p.life, a = Math.pow(1 - t, 2) * .55, r = p.r + t * 95;
-        p.x += p.vx * .016; p.y += p.vy * .016; p.vx *= .985; p.vy *= .985; p.vy -= .12; p.rot += p.spin * .016;
-        ctx.save(); ctx.globalAlpha = a; ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        const age = now - p.born;
+        if (age >= p.life) continue;
+        puffs[alive++] = p;
+        const t = age / p.life;
+        const r = p.r + p.grow * (1 - Math.pow(1 - t, 2.2));
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.vx *= Math.exp(-1.1 * dt);
+        p.vy = p.vy * Math.exp(-.7 * dt) - 16 * dt;
+        p.rot += p.spin * dt;
+        const alpha = Math.pow(1 - t, 1.45) * Math.min(1, age / 70) * .92;
+        ctx.save(); ctx.globalAlpha = alpha; ctx.translate(p.x, p.y); ctx.rotate(p.rot);
         ctx.drawImage(p.sp, -r, -r, r * 2, r * 2); ctx.restore();
       }
-      raf = puffs.length ? requestAnimationFrame(draw) : 0;
+      puffs.length = alive;
+      raf = alive ? requestAnimationFrame(draw) : 0;
     };
-    addEventListener('pointermove', () => { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const now = performance.now();
+      emit(e.clientX + EXHAUST_X, e.clientY + EXHAUST_Y, now);
+      if (!raf) { prevFrame = now; raf = requestAnimationFrame(draw); }
+    }, { passive: true });
   }
 
   /* ---------- barra di avanzamento pagina */
